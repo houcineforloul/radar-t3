@@ -17,6 +17,9 @@ PAGES = {
     "75": f"{BASE}/recherche/location/ile-de-france/paris",
     "92": f"{BASE}/recherche/location/ile-de-france/hauts-de-seine",
     "78": f"{BASE}/recherche/location/ile-de-france/yvelines",
+    "94": f"{BASE}/recherche/location/ile-de-france/val-de-marne",
+    "93": f"{BASE}/recherche/location/ile-de-france/seine-saint-denis",
+    "95": f"{BASE}/recherche/location/ile-de-france/val-doise",
 }
 
 

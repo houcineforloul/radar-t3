@@ -14,6 +14,9 @@ PAGES = {
     "75": f"{BASE}/locations/offres/paris_d:75/",
     "92": f"{BASE}/locations/offres/hauts-de-seine_d:92/",
     "78": f"{BASE}/locations/offres/yvelines_d:78/",
+    "94": f"{BASE}/locations/offres/val-de-marne_d:94/",
+    "93": f"{BASE}/locations/offres/seine-saint-denis_d:93/",
+    "95": f"{BASE}/locations/offres/val-d-oise_d:95/",
 }
 PAR_PAGE = 24
 

@@ -1,4 +1,4 @@
-"""Annonces de location (In'li, CDC Habitat…) : T3 <= BUDGET_MAX € CC à Paris, dans le 92 et le 78.
+"""Annonces de location (In'li, CDC Habitat…) : T3 <= BUDGET_MAX € CC à Paris, dans le 92, le 78, le 94, le 93 et le 95.
 
 Chaque site est un module de sources/ ; ce fichier les lance, filtre, dédoublonne et exporte.
 """
