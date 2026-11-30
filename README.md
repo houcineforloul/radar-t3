@@ -26,7 +26,7 @@ Résultats : tableau dans le terminal, `annonces.csv` et `annonces.html` (à ouv
 
 ## Mise à jour automatique (GitHub Actions)
 
-Le workflow `.github/workflows/actualiser.yml` tourne toutes les 6 h (à 00:07, 06:07, 12:07 et 18:07 UTC) et peut être lancé à la main depuis l'onglet *Actions* (« Run workflow »). Il :
+Le workflow `.github/workflows/actualiser.yml` tourne toutes les 10 minutes et peut être lancé à la main depuis l'onglet *Actions* (« Run workflow »). Il :
 
 - récupère le CSV déjà publié sur Pages comme relevé précédent ;
 - lance `scraper.py` (fuseau Europe/Paris) ;

@@ -32,8 +32,13 @@ def dates_precedentes():
         df = pd.read_csv(CSV, sep=";", encoding="utf-8-sig", dtype=str)
     except (pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeDecodeError):
         return None
+    if "source" not in df or "id" not in df:
+        return None
     vu_le = df["vu_le"] if "vu_le" in df else pd.Series("", index=df.index)
-    return {(s, i): (v if isinstance(v, str) else "") for s, i, v in zip(df["source"], df["id"], vu_le)}
+    return {
+        (str(s), str(i)): (v.strip() if isinstance(v, str) else "")
+        for s, i, v in zip(df["source"], df["id"], vu_le)
+    }
 
 
 def marquer_nouveautes(resultats, precedentes):
@@ -42,9 +47,16 @@ def marquer_nouveautes(resultats, precedentes):
     for a in resultats:
         if precedentes is None:
             a["vu_le"] = ""  # date inconnue : on ne sait pas si l'annonce est récente
+            a["nouveau"] = False
+        elif (a["source"], str(a["id"])) not in precedentes:
+            a["vu_le"] = maintenant.isoformat(timespec="minutes")
+            a["nouveau"] = True
         else:
-            a["vu_le"] = precedentes.get((a["source"], str(a["id"])), maintenant.isoformat(timespec="minutes"))
-        a["nouveau"] = bool(a["vu_le"]) and maintenant - datetime.fromisoformat(a["vu_le"]) < DUREE_NOUVEAU
+            a["vu_le"] = precedentes[(a["source"], str(a["id"]))]
+            a["nouveau"] = False
+            if a["vu_le"]:
+                age = maintenant - datetime.fromisoformat(a["vu_le"])
+                a["nouveau"] = age >= timedelta(0) and age < DUREE_NOUVEAU
 
 
 def ecrire_carte(df):
